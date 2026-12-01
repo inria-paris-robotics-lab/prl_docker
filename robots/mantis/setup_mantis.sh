@@ -16,7 +16,8 @@ if [ ! -d "$SRC_DIR/prl_ur5_ros2" ]; then
   source "/opt/ros/${ROS_DISTRO}/setup.bash"
   # shellcheck source=/dev/null
   source "/home/ros/ros2_utils_ws/install/setup.bash"
-  vcs import < "prl_ur5_ros2/dependencies.repos"
+  # --recursive: submodules too (quest_ros2 builds the Quest reader from its oculus_reader submodule)
+  vcs import --recursive < "prl_ur5_ros2/dependencies.repos"
   cd "$WS_DIR"
   sudo apt update
   rosdep update
