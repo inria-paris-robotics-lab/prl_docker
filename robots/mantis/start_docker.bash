@@ -2,8 +2,8 @@
 set -e
 
 # 1. Check arguments
-if [ "$#" -lt 2 ] || [ "$#" -gt 4 ]; then
-  echo "Usage: $0 <container_name> <share_directory_path> <image_name(optional)> [--no-gpu] [--rebuild]"
+if [ "$#" -lt 2 ] || [ "$#" -gt 6 ]; then
+  echo "Usage: $0 <container_name> <share_directory_path> <image_name(optional)> [--no-gpu] [--rebuild] [--branch <git_branch> | --branch=<git_branch>]"
   exit 1
 fi
 
@@ -12,6 +12,7 @@ HOST_STORAGE=$(realpath "$2")
 IMAGE_TO_USE="ghcr.io/inria-paris-robotics-lab/prl_docker-mantis:jazzy-latest"
 REBUILD=false
 USE_GPU=true
+BRANCH=""
 
 # Export them for Docker Compose
 export CONTAINER_NAME
@@ -20,19 +21,29 @@ export HOST_STORAGE
 # Shift out container_name and storage so we can parse remaining args
 shift 2
 
-for arg in "$@"; do
+while [ "$#" -gt 0 ]; do
+  arg="$1"
   if [ "$arg" = "--no-gpu" ]; then
     USE_GPU=false
+  elif [[ "$arg" == --branch=* ]]; then
+    BRANCH="${arg#--branch=}"
+  elif [ "$arg" = "--branch" ]; then
+    [ -n "$2" ] || { echo "--branch needs a value"; exit 1; }
+    BRANCH="$2"
+    shift
   elif [ "$arg" = "--rebuild" ]; then
     REBUILD=true
   else
     IMAGE_TO_USE="$arg"
   fi
+  shift
 done
 
 # Image configuration
 IMAGE_NAME="$IMAGE_TO_USE"
 export IMAGE_NAME
+# Branch of the robot repo cloned by the setup hook (first run only); empty = repo default
+export BRANCH
 
 # Dynamic ID detection for the entrypoint
 HOST_UID=$(id -u)
