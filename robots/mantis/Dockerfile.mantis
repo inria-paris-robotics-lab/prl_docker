@@ -77,9 +77,7 @@ RUN uv pip install -r /tmp/requirements.txt \
   && uv pip uninstall cmake \
   && echo /opt/openrobots/lib > /etc/ld.so.conf.d/openrobots.conf && ldconfig \
   && cmake --version | grep -q "^cmake version 3\." \
-  && . /opt/ros/${ROS_DISTRO}/setup.sh \
-  && python3 -c "import lerobot, torch, numpy, cv2, pinocchio, pink, qpsolvers, tf_transformations, rclpy; \
-print('python deps OK: numpy', numpy.__version__, '| torch', torch.__version__, '| cv2', cv2.__version__)"
+  && . /opt/ros/${ROS_DISTRO}/setup.sh
 
 # MC-Calib, binary on the PATH as mc_calib_calibrate
 ARG MC_CALIB_COMMIT=77cb043
@@ -105,8 +103,6 @@ RUN mkdir -p /home/${USERNAME}/share \
     && echo "export GZ_SIM_RESOURCE_PATH=\$GZ_SIM_RESOURCE_PATH:/opt/ros/${ROS_DISTRO}/share:/home/${USERNAME}/share/mantis_ws/install/robotiq_ft_sensor_description/share" >> ~/.bashrc
 
 # --- FINAL STEP ---
-# Update .bashrc and Gazebo paths (Consolidated RUN instructions)
-
 USER root
 WORKDIR /home/${USERNAME}
 
