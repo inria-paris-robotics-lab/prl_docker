@@ -81,6 +81,13 @@ RUN uv pip install -r /tmp/requirements.txt \
   && python3 -c "import lerobot, torch, numpy, cv2, pinocchio, pink, qpsolvers, tf_transformations, rclpy; \
 print('python deps OK: numpy', numpy.__version__, '| torch', torch.__version__, '| cv2', cv2.__version__)"
 
+# rosdep: resolve the pinocchio / eigenpy keys to the robotpkg packages already in the base image, so that
+# rosdep install (setup_mantis.sh) does not pull ros-jazzy-pinocchio/eigenpy: built for numpy 1.x, they sit
+# on the ROS PYTHONPATH ahead of the pip numpy-2 wheel and segfault on import.
+RUN printf 'pinocchio:\n  ubuntu: [robotpkg-py312-pinocchio]\neigenpy:\n  ubuntu: [robotpkg-py312-eigenpy]\n' \
+      > /etc/ros/rosdep/pinocchio-robotpkg.yaml \
+  && echo "yaml file:///etc/ros/rosdep/pinocchio-robotpkg.yaml" > /etc/ros/rosdep/sources.list.d/00-pinocchio-robotpkg.list
+
 # MC-Calib, binary on the PATH as mc_calib_calibrate
 ARG MC_CALIB_COMMIT=77cb043
 RUN git clone https://github.com/rameau-fr/MC-Calib.git /opt/MC-Calib \
