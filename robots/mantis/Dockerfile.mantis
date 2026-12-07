@@ -79,6 +79,13 @@ RUN uv pip install -r /tmp/requirements.txt \
   && cmake --version | grep -q "^cmake version 3\." \
   && . /opt/ros/${ROS_DISTRO}/setup.sh
 
+# rosdep: resolve the pinocchio / eigenpy keys to the robotpkg packages already in the base image, so that
+# rosdep install (setup_mantis.sh) does not pull ros-jazzy-pinocchio/eigenpy: built for numpy 1.x, they sit
+# on the ROS PYTHONPATH ahead of the pip numpy-2 wheel and segfault on import.
+RUN printf 'pinocchio:\n  ubuntu: [robotpkg-py312-pinocchio]\neigenpy:\n  ubuntu: [robotpkg-py312-eigenpy]\n' \
+      > /etc/ros/rosdep/pinocchio-robotpkg.yaml \
+  && echo "yaml file:///etc/ros/rosdep/pinocchio-robotpkg.yaml" > /etc/ros/rosdep/sources.list.d/00-pinocchio-robotpkg.list
+
 # MC-Calib, binary on the PATH as mc_calib_calibrate
 ARG MC_CALIB_COMMIT=77cb043
 RUN git clone https://github.com/rameau-fr/MC-Calib.git /opt/MC-Calib \
