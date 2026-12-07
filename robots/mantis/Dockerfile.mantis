@@ -85,6 +85,9 @@ RUN uv pip install -r /tmp/requirements.txt \
 RUN printf 'pinocchio:\n  ubuntu: [robotpkg-py312-pinocchio]\neigenpy:\n  ubuntu: [robotpkg-py312-eigenpy]\n' \
       > /etc/ros/rosdep/pinocchio-robotpkg.yaml \
   && echo "yaml file:///etc/ros/rosdep/pinocchio-robotpkg.yaml" > /etc/ros/rosdep/sources.list.d/00-pinocchio-robotpkg.list
+# ...and let CMake find them: the base image only adds /opt/openrobots to CMAKE_PREFIX_PATH in .bashrc,
+# which the entrypoint's colcon build (setup_mantis.sh, non-interactive) never reads. ENV so it always applies.
+ENV CMAKE_PREFIX_PATH=/opt/openrobots
 
 # MC-Calib, binary on the PATH as mc_calib_calibrate
 ARG MC_CALIB_COMMIT=77cb043
