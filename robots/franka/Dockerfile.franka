@@ -28,6 +28,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ros-${ROS_DISTRO}-orbbec-description \
     ros-${ROS_DISTRO}-image-transport-plugins \
     python3-pyassimp \
+    ros-${ROS_DISTRO}-mujoco-ros2-control \
     && rm -rf /var/lib/apt/lists/*
 
 ################################
