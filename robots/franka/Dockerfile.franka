@@ -58,7 +58,6 @@ RUN source /opt/ros/"${ROS_DISTRO}"/setup.bash \
     && colcon build --symlink-install \
        --cmake-args -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_STANDARD=17 -DBUILD_TESTING=OFF -DBUILD_TESTS=OFF
 
-# Consolidated Environment Setup
 RUN mkdir -p /home/${USERNAME}/share \
     && echo "source ~/ros2_utils_ws/install/setup.bash" >> ~/.bashrc \
     && echo "source ~/share/franka_ws/install/setup.bash" >> ~/.bashrc \

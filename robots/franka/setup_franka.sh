@@ -10,7 +10,7 @@ if [ ! -d "$SRC_DIR/prl_franka" ]; then
   mkdir -p "$SRC_DIR"
   cd "$SRC_DIR"
 
-  git clone --recursive https://github.com/inria-paris-robotics-lab/prl_franka.git
+  git clone --recursive https://github.com/inria-paris-robotics-lab/prl_franka.git ${BRANCH:+-b "$BRANCH"}
   git clone https://github.com/inria-paris-robotics-lab/robotiq.git
 fi
 if [ ! -d "$WS_DIR/install" ]; then
